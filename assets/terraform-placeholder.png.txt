@@ -1,0 +1,1 @@
+<img src='assets/terraform-placeholder.png' alt='Terraform Plan' width='400'>

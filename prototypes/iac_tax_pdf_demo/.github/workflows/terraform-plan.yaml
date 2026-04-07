@@ -1,0 +1,15 @@
+name: Terraform Plan
+
+on:
+  pull_request:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: 1.9.5
+    - run: terraform init
+    - run: terraform plan -no-color

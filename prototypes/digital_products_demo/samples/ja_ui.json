@@ -1,0 +1,12 @@
+{
+  "title": "ダッシュボード",
+  "items": [
+    {"label": "新しい項目を作成 します", "type": "button"},
+    {"label": "プロジェクト"},
+    {"label": "新しい項目を作成 します", "type": "button", "action": "create"}
+  ],
+  "priority": {
+    "high": "緊急",
+    "due": "締切日"
+  }
+}

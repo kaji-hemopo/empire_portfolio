@@ -1,0 +1,12 @@
+{
+  "title": "Dashboard",
+  "items": [
+    {"label": "Tasks", "type": "button"},
+    {"label": "Projects"},
+    {"label": "Create New Task", "type": "button", "action": "create"}
+  ],
+  "priority": {
+    "high": "High",
+    "due": "Due Date"
+  }
+}

@@ -1,0 +1,1 @@
+Sample valid JP invoice PDF bytes would go here, but simulating with text for demo. Local test: curl -X POST -F "file=@sample.pdf" http://localhost:8000/validate-invoice

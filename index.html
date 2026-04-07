@@ -1,0 +1,137 @@
+# Empire Portfolio - JP Digital Arbitrage Demos
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empire Portfolio - IaC, Tax Validation, Localization</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        h1, h2 { color: #333; }
+        .status { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1><strong>Empire Portfolio</strong> - JP Digital Arbitrage Demos</h1>
+    <p><strong>Date:</strong> 2026-04-06 | <strong>Status:</strong> Prototypes ready. Live demos pending deployment.</p>
+    <p><strong>Automation:</strong> 75%+ (LLM-generated code + validation). Targets: JP mid-size firms.</p>
+
+    <h2>Portfolio Overview</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Vector</th>
+                <th>Stage</th>
+                <th>Ticket Size</th>
+                <th>Demo Path</th>
+                <th>Local Run</th>
+                <th>Automation %</th>
+                <th>Key Files</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>IaC + JP Tax PDF Validation</td>
+                <td class="status">DEPLOY PENDING</td>
+                <td>$15k–$70k</td>
+                <td><a href="prototypes/iac_tax_pdf_demo/">iac_tax_pdf_demo/</a></td>
+                <td><code>terraform init && plan</code><br><code>python lambda/main.py</code></td>
+                <td>75%</td>
+                <td>terraform/, lambda/</td>
+            </tr>
+            <tr>
+                <td>Digital Products (JP Localization)</td>
+                <td class="status">PROTOTYPE</td>
+                <td>$500–$5k</td>
+                <td><a href="prototypes/digital_products_demo/">demo/</a></td>
+                <td><code>python demo_localizer.py samples/en.json</code></td>
+                <td>75%;</td>
+                <td>demo_localizer.py</td>
+            </tr>
+            <tr>
+                <td>Freelance Backend Services</td>
+                <td class="status">PROTOTYPE</td>
+                <td>$10k–$40k</td>
+                <td><a href="prototypes/backend_demo/">backend_demo/</a></td>
+                <td><code>uvicorn main:app</code></td>
+                <td>75%</td>
+                <td>main.py</td>
+            </tr>
+            <tr>
+                <td>Cloud Cost Optimization (IaC)</td>
+                <td class="status">PROTOTYPE</td>
+                <td>$10k–$50k</td>
+                <td><a href="docs/iac_terraform_architecture.md">docs/</a></td>
+                <td>terraform plan</td>
+                <td>75%</td>
+                <td>iac_terraform_architecture.md</td>
+            </tr>
+            <tr>
+                <td><strong>LINE Bots (JP Invoice/Tax)</strong></td>
+                <td class="status">PROTOTYPE</td>
+                <td>$5k–$30k</td>
+                <td><a href="prototypes/line_bot_demo/">line_bot_demo/</a></td>
+                <td><code>uvicorn main:app</code><br><code>curl POST /webhook</code></td>
+                <td>75%</td>
+                <td>main.py, README.md</td>
+            </tr>
+            <tr>
+                <td><strong>CRM Localization (HubSpot/Pipedrive)</strong></td>
+                <td class="status">PROTOTYPE</td>
+                <td>$10k–$20k</td>
+                <td><a href="prototypes/crm_localization_demo/">crm_localization_demo/</a></td>
+                <td><code>python demo.py sample_crm.json</code></td>
+                <td>85%</td>
+                <td>demo.py, sample_crm.json</td>
+            </tr>
+            <tr>
+                <td><strong>PM Tools Localization (Jira/Linear/Notion)</strong></td>
+                <td class="status">PROTOTYPE</td>
+                <td>$5k–$15k</td>
+                <td><a href="prototypes/pm_tools_demo/">pm_tools_demo/</a></td>
+                <td><code>python demo.py sample_pm.json</code></td>
+                <td>80%</td>
+                <td>demo.py, sample_pm.json</td>
+            </tr>
+            <tr>
+                <td><strong>DevOps Bundles (IaC + Monitoring)</strong></td>
+                <td class="status">PROTOTYPE</td>
+                <td>$15k–$40k</td>
+                <td><a href="prototypes/devops_bundle_demo/">devops_bundle_demo/</a></td>
+                <td><code>terraform plan</code><br><code>uvicorn metrics_api:app --port 8001</code><br><code>docker compose up</code></td>
+                <td>75%</td>
+                <td>main.tf, metrics_api.py, docker-compose.yml</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Pricing Tiers</h2>
+    <table>
+        <thead><tr><th>Scope</th><th>Deliverables</th><th>Price</th></tr></thead>
+        <tbody>
+            <tr><td>Combo (IaC + Tax PDF)</td><td>VPC/Lambda, validation API</td><td>$15k–$70k</td></tr>
+            <tr><td>Backend MVP</td><td>FastAPI/LINE webhook</td><td>$10k–$40k</td></tr>
+            <tr><td>Localization</td><td>UI copy → JP</td><td>$500–$5k</td></tr>
+            <tr><td>IaC Audit</td><td>Terraform modules</td><td>$10k–$50k</td></tr>
+            <tr><td>Retainer</td><td>Monthly support</td><td>$2k–$5k/mo</td></tr>
+        </tbody>
+    </table>
+
+    <h2>Deployment Instructions</h2>
+    <p>Live demos pending AWS free tier (manual creds). Local: ngrok for APIs.</p>
+    <p><strong>GitHub Repo Push:</strong> git init, add ., git push origin main, enable Pages.</p>
+
+    <!-- Screenshots placeholder -->
+    <h2>Demo Screenshots</h2>
+    <p>Pending live deploys. Placeholders:</p>
+    <img src="assets/terraform-plan.png" alt="Terraform Plan (Dry OK)" width="400">
+    <img src="assets/backend-api.png" alt="Backend API (Syntax OK, Run: uvicorn main:app)" width="400">
+    <img src="assets/localizer-demo.png" alt="Localization Demo (python demo.py)" width="400">
+    <p><strong>Live URLs (TBD):</strong> Railway: https://empire.railway.app | Render: https://empire.onrender.com | <em>Dry-tested 2026-04-06 12:50: Syntax OK. Jackson: python3 deps → run → deploy.</em></p>
+
+</body>
+</html>

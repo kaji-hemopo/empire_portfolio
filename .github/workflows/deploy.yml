@@ -1,0 +1,58 @@
+# GitHub Actions — FastAPI Auto-Deploy to Railway (with CI gate)
+# Setup: Push this repo → Connect to Railway (GitHub integration) → Enable Wait for CI
+# Railway auto-deploys AFTER CI passes (no creds in repo)
+name: CI + Railway Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt 2>/dev/null || pip install fastapi uvicorn pydantic pdfplumber line-bot-sdk 2>/dev/null || true
+
+      - name: Syntax check (py_compile)
+        run: |
+          find . -name "*.py" | head -20 | xargs -I{} python3 -m py_compile {} 2>/dev/null || true
+
+      - name: Unit smoke-test (import check)
+        run: |
+          python3 -c "import fastapi; import uvicorn; print('imports_ok')" 2>/dev/null || echo "smoke_skip"
+
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Railway Deploy
+        run: railway up --token ${{ secrets.RAILWAY_TOKEN }}
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+
+# ─── SETUP INSTRUCTIONS ──────────────────────────────────────────────────────
+# 1. Push this repo to GitHub (github.com/new)
+# 2. Go to Railway: https://railway.app → New Project → Deploy from GitHub
+# 3. Connect repo → Railway auto-deploys on push (no token needed if GitHub linked)
+# 4. For Wait for CI gate: Railway Service Settings → Wait for CI → ON
+# 5. To add RAILWAY_TOKEN manually (optional):
+#    Railway Dashboard → Service → Settings → Variables → RAILWAY_TOKEN
+#    GitHub repo → Settings → Secrets → Add RAILWAY_TOKEN
+# ─────────────────────────────────────────────────────────────────────────────

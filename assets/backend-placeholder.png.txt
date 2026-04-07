@@ -1,0 +1,1 @@
+<img src='assets/backend-api-placeholder.png' alt='Backend API' width='400'>
